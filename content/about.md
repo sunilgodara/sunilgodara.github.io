@@ -8,6 +8,7 @@ hidemeta: true
 ShowReadingTime: false
 ShowBreadCrumbs: false
 ShowPostNavLinks: false
+portrait: "images/profile-photo.jpg"
 pageClass: "about-page"
 ---
 
