@@ -1,5 +1,6 @@
-baseURL: https://www.sunilgodara.com
+baseURL: "https://www.sunilgodara.com/"
 title: "Sunil Kumar"
+copyright: "© 2026 Sunil Kumar"
 languageCode: "en-us"
 theme: "hugo-PaperMod"
 pagination:
@@ -17,8 +18,10 @@ taxonomies:
 
 params:
   env: production
-  description: "Applied ML / AI, consulting, and writing"
+  description: "Applied AI & ML Systems. Building and leading teams that ship applied AI and ML systems across marketplace, mobility, insurance, and financial services."
   author: "Sunil Kumar"
+  mainSections:
+    - posts
 
   defaultTheme: auto # auto, dark, light
   ShowReadingTime: true
@@ -26,49 +29,44 @@ params:
   ShowBreadCrumbs: true
   ShowPostNavLinks: true
   ShowCodeCopyButtons: true
+  ShowRssButtonInSectionTermList: true
 
-  # Home page: profile mode
+  assets:
+    favicon16x16: "images/favicon-16x16.png"
+    favicon32x32: "images/favicon-32x32.png"
+    apple_touch_icon: "images/apple-touch-icon.png"
+    theme_color: "#FAF9F6"
+    msapplication_TileColor: "#1E3A5F"
+
+  # Home page uses custom executive hybrid layout (layouts/index.html)
   profileMode:
-    enabled: true
+    enabled: false
     title: "Sunil Kumar"
-    subtitle: "Applied ML / AI, consulting, and writing"
-    imageUrl: "images/profile-photo.jpg"   # put a headshot at static/images/avatar.jpg
-    imageTitle: "Sunil"
-    imageWidth: 160
-    imageHeight: 160
-    buttons:
-      - name: "Blog"
-        url: "/posts/"
-      - name: "Projects"
-        url: "/projects/"
-      - name: "Résumé"
-        url: "/resume/"
+    subtitle: "Applied AI & ML Systems"
 
   socialIcons:
-    - name: github
-      url: "https://github.com/sunilgodara"
     - name: linkedin
+      title: "LinkedIn"
       url: "https://www.linkedin.com/in/sunildata/"
-    - name: twitter
-      url: "https://x.com/KumarSGodara/"
-
-  ShowRssButtonInSectionTermList: true
+    - name: github
+      title: "GitHub"
+      url: "https://github.com/sunilgodara"
+    - name: email
+      title: "Email"
+      url: "mailto:email@sunilgodara.com"
 
 menu:
   main:
-    - identifier: posts
-      name: Blog
-      url: /posts/
-      weight: 10
     - identifier: projects
       name: Projects
       url: /projects/
-      weight: 20
-    - identifier: resume
-      name: Résumé
-      url: /resume/
-      weight: 30
+      weight: 10
+    # Uncomment when the first post in content/posts/ is published:
+    # - identifier: posts
+    #   name: Writing
+    #   url: /posts/
+    #   weight: 20
     - identifier: about
       name: About
       url: /about/
-      weight: 40
+      weight: 30

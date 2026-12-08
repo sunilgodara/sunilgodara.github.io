@@ -1,7 +1,7 @@
 ---
 title: "Welcome to My New Site"
 date: 2025-11-30T17:10:00+01:00
-draft: false
+draft: true
 description: "Hello world"
 tags: ["welcome", "update"]
 categories: ["general", "meta"]
