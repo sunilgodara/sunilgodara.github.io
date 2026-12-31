@@ -1,31 +1,32 @@
 {{- define "main" }}
 
-<article class="post-single swiss-single{{ with .Params.pageClass }} {{ . }}{{ end }}">
-  <header class="post-header swiss-row swiss-page-header">
-    <div class="swiss-rail">
+<article class="post-single monograph-single{{ with .Params.pageClass }} {{ . }}{{ end }}">
+  <header class="post-header monograph-page-header{{ if .Params.portrait }} has-portrait{{ end }}">
+    {{ partial "breadcrumbs.html" . }}
+    <div class="monograph-header-row">
       {{- with .Params.portrait }}
-      <img class="swiss-portrait" src="{{ . | relURL }}" alt="{{ site.Title }}" width="112" height="112" loading="eager">
-      {{- else }}
-      {{- if not (.Param "hideMeta") }}
-      <div class="post-meta swiss-rail-meta">
-        {{- partial "post_meta.html" . -}}
-      </div>
+      <figure class="monograph-portrait-mat">
+        <img class="monograph-portrait" src="{{ . | relURL }}" alt="{{ site.Title }}" width="96" height="96" loading="eager">
+      </figure>
       {{- end }}
-      {{- end }}
-    </div>
-    <div class="swiss-body">
-      {{ partial "breadcrumbs.html" . }}
-      <h1 class="post-title swiss-h1">
-        {{ .Title }}
-        {{- if .Draft }}
-        <span class="entry-hint" title="Draft">(Draft)</span>
+      <div class="monograph-header-text">
+        <h1 class="post-title monograph-h1">
+          {{ .Title }}
+          {{- if .Draft }}
+          <span class="entry-hint" title="Draft">(Draft)</span>
+          {{- end }}
+        </h1>
+        {{- if .Description }}
+        <p class="post-description monograph-subtitle">
+          {{ .Description }}
+        </p>
         {{- end }}
-      </h1>
-      {{- if .Description }}
-      <p class="post-description">
-        {{ .Description }}
-      </p>
-      {{- end }}
+        {{- if not (.Param "hideMeta") }}
+        <div class="post-meta monograph-meta">
+          {{- partial "post_meta.html" . -}}
+        </div>
+        {{- end }}
+      </div>
     </div>
   </header>
 
@@ -36,7 +37,7 @@
   {{- end }}
 
   {{- if .Content }}
-  <div class="post-content swiss-content">
+  <div class="post-content monograph-content">
     {{- if not (.Param "disableAnchoredHeadings") }}
     {{- partial "anchored_headings.html" .Content -}}
     {{- else }}{{ .Content }}{{ end }}
@@ -44,21 +45,18 @@
   {{- end }}
 
   {{- if or (.Param "ShowPostNavLinks") (gt (len ($.GetTerms (.Language.Params.Taxonomies.tag | default "tags"))) 0) }}
-  <footer class="post-footer swiss-row">
-    <div class="swiss-rail"></div>
-    <div class="swiss-body">
-      {{- $tags := .Language.Params.Taxonomies.tag | default "tags" }}
-      {{- with ($.GetTerms $tags) }}
-      <ul class="post-tags">
-        {{- range . }}
-        <li><a href="{{ .Permalink }}">{{ .LinkTitle }}</a></li>
-        {{- end }}
-      </ul>
+  <footer class="post-footer monograph-post-footer">
+    {{- $tags := .Language.Params.Taxonomies.tag | default "tags" }}
+    {{- with ($.GetTerms $tags) }}
+    <ul class="post-tags">
+      {{- range . }}
+      <li><a href="{{ .Permalink }}">{{ .LinkTitle }}</a></li>
       {{- end }}
-      {{- if (.Param "ShowPostNavLinks") }}
-      {{- partial "post_nav_links.html" . }}
-      {{- end }}
-    </div>
+    </ul>
+    {{- end }}
+    {{- if (.Param "ShowPostNavLinks") }}
+    {{- partial "post_nav_links.html" . }}
+    {{- end }}
   </footer>
   {{- end }}
 

@@ -38,8 +38,8 @@ params:
     favicon16x16: "images/favicon-16x16.png"
     favicon32x32: "images/favicon-32x32.png"
     apple_touch_icon: "images/apple-touch-icon.png"
-    theme_color: "#FFFFFF"
-    msapplication_TileColor: "#141414"
+    theme_color: "#F7F4EC"
+    msapplication_TileColor: "#23473C"
 
   # Home page uses custom executive hybrid layout (layouts/index.html)
   profileMode:

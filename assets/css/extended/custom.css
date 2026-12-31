@@ -1,64 +1,76 @@
 /* ==========================================================================
-   sunilgodara.com: Asymmetric Swiss Grid
-   Single typeface (IBM Plex Sans), monochrome gallery palette, zero ornament.
+   sunilgodara.com: The Print Monograph
+   Single literary serif (Source Serif 4), warm book paper, book-craft details.
    ========================================================================== */
 
 :root {
-  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont,
-    "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     monospace;
 
-  /* Swiss Grid geometry */
-  --nav-width: 800px;
-  --main-width: 800px;
-  --rail-width: 180px;
-  --grid-gap: 3rem;
-  --gap: 2rem;
+  /* Monograph reading geometry */
+  --nav-width: 640px;
+  --main-width: 640px;
+  --gap: 1.75rem;
   --header-height: 76px;
   --footer-height: 72px;
   --radius: 0px;
 
-  /* Monochrome gallery light palette */
-  --theme: #FFFFFF;
-  --entry: #FFFFFF;
-  --primary: #141414;
-  --content: #262626;
-  --secondary: #6E6E6E;
-  --tertiary: #D8D8D8;
-  --border: #E5E5E5;
-  --border-subtle: #F0F0F0;
-  --code-bg: #F6F6F6;
-  --link-underline: rgba(20, 20, 20, 0.28);
+  /* Warm uncoated book paper light palette */
+  --theme: #F7F4EC;
+  --entry: #F7F4EC;
+  --primary: #1C1917;
+  --content: #292524;
+  --secondary: #6B645B;
+  --tertiary: #C9C2B6;
+  --border: #E2DDD2;
+  --border-subtle: #EAE5DA;
+  --accent: #23473C;
+  --accent-underline: rgba(35, 71, 60, 0.34);
+  --selection-bg: rgba(35, 71, 60, 0.14);
+  --mat: #FBF9F4;
+  --mat-border: #DDD7CA;
+  --code-bg: #EFECE2;
   color-scheme: light;
 }
 
 :root[data-theme="dark"],
 .dark {
-  --theme: #111111;
-  --entry: #111111;
-  --primary: #F2F2F2;
-  --content: #D4D4D4;
-  --secondary: #8A8A8A;
-  --tertiary: #2C2C2C;
-  --border: #262626;
-  --border-subtle: #1C1C1C;
-  --code-bg: #1A1A1A;
-  --link-underline: rgba(242, 242, 242, 0.3);
+  /* Warm charcoal-sepia evening reading dark palette */
+  --theme: #1A1816;
+  --entry: #1A1816;
+  --primary: #EAE5DC;
+  --content: #D6CFC4;
+  --secondary: #A0988C;
+  --tertiary: #3E3A34;
+  --border: #2D2A26;
+  --border-subtle: #25221E;
+  --accent: #8BB3A3;
+  --accent-underline: rgba(139, 179, 163, 0.36);
+  --selection-bg: rgba(139, 179, 163, 0.24);
+  --mat: #221F1C;
+  --mat-border: #36322D;
+  --code-bg: #23201D;
   color-scheme: dark;
 }
 
-/* Base Canvas & Typography */
+::selection {
+  background: var(--selection-bg);
+  color: var(--primary);
+}
+
+/* Base Canvas & Book Micro-Typography */
 body,
 .list,
 [data-theme="dark"] .list,
 .dark .list {
   background: var(--theme);
   color: var(--content);
-  font-family: var(--font-sans);
-  font-size: 15.5px;
-  line-height: 1.65;
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  font-family: var(--font-serif);
+  font-size: 17.5px;
+  line-height: 1.72;
+  font-optical-sizing: auto;
+  font-feature-settings: "kern" 1, "liga" 1, "onum" 1;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -69,10 +81,16 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-sans);
+  font-family: var(--font-serif);
   color: var(--primary);
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
 }
 
 code,
@@ -80,547 +98,451 @@ pre,
 kbd,
 samp {
   font-family: var(--font-mono);
+  font-feature-settings: normal;
 }
 
 .main {
   max-width: calc(var(--main-width) + var(--gap) * 2);
-  padding: 0 var(--gap) 3.5rem;
+  margin: 0 auto;
+  padding: 0 var(--gap) 3.75rem;
   min-height: calc(100vh - var(--header-height) - var(--footer-height));
 }
 
-/* ==========================================================================
-   Header (Aligned to the Swiss 2-Column Vertical Axis)
-   ========================================================================== */
-
-.header {
-  background: var(--theme);
-  border-bottom: none;
-}
-
-.swiss-nav {
-  display: grid;
-  grid-template-columns: var(--rail-width) minmax(0, 1fr);
-  column-gap: var(--grid-gap);
-  align-items: baseline;
-  max-width: calc(var(--nav-width) + var(--gap) * 2);
-  margin: 0 auto;
-  padding: 2.25rem var(--gap) 1.5rem;
-  line-height: 1.4;
-}
-
-.swiss-nav-brand a {
-  display: inline-block;
-  font-size: 0.96875rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  color: var(--primary);
-  text-decoration: none;
-}
-
-.swiss-nav-brand a:hover {
-  opacity: 0.7;
-}
-
-.swiss-nav-menu {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 1.75rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  overflow: visible;
-}
-
-.swiss-nav-menu li {
-  margin: 0;
-  padding: 0;
-}
-
-.swiss-nav-menu a {
-  font-size: 0.9375rem;
-  font-weight: 400;
-  color: var(--secondary);
-  text-decoration: none;
-  transition: color 0.15s ease;
-}
-
-.swiss-nav-menu a:hover {
-  color: var(--primary);
-}
-
-.swiss-nav-menu .active {
-  color: var(--primary);
-  font-weight: 500;
-  border-bottom: 1px solid var(--primary);
-  padding-bottom: 2px;
-}
-
-/* ==========================================================================
-   Shared Swiss Grid Primitives
-   ========================================================================== */
-
-.swiss-row {
-  display: grid;
-  grid-template-columns: var(--rail-width) minmax(0, 1fr);
-  column-gap: var(--grid-gap);
-  align-items: start;
-  padding: 2.25rem 0;
-  border-top: 1px solid var(--border);
-}
-
-.swiss-hero,
-.swiss-page-header {
-  border-top: none;
-  padding-top: 3rem;
-}
-
-.swiss-rail {
-  min-width: 0;
-}
-
-.swiss-body {
-  min-width: 0;
-}
-
-.swiss-rail-label,
-.swiss-rail-heading {
-  font-size: 0.875rem;
-  font-weight: 400;
-  line-height: 1.65;
-  letter-spacing: 0;
-  color: var(--secondary);
-  margin: 0;
-}
-
-.swiss-hero .swiss-rail-label {
-  padding-top: 0.35rem;
-}
-
-.swiss-h1 {
-  font-size: 1.5rem;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.25;
-  color: var(--primary);
-  margin: 0 0 1rem;
-}
-
-.swiss-lead {
-  font-size: 1rem;
-  line-height: 1.68;
-  color: var(--content);
-  margin: 0 0 1.5rem;
-  max-width: 58ch;
-}
-
-/* Plain typographic inline links */
-.swiss-inline-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-}
-
-.swiss-inline-links a,
-.swiss-more a {
-  font-size: 0.9375rem;
-  color: var(--primary);
-  text-decoration: underline;
-  text-decoration-color: var(--link-underline);
-  text-underline-offset: 4px;
-  text-decoration-thickness: 1px;
-  transition: text-decoration-color 0.15s ease;
-}
-
-.swiss-inline-links a:hover,
-.swiss-more a:hover {
-  text-decoration-color: var(--primary);
-}
-
-/* ==========================================================================
-   Homepage Sections
-   ========================================================================== */
-
-/* How I work (Definition List) */
-.swiss-principles {
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1.35rem;
-}
-
-.swiss-principle {
-  margin: 0;
-}
-
-.swiss-principle dt {
-  font-size: 0.96875rem;
-  font-weight: 500;
-  color: var(--primary);
-  margin: 0 0 0.2rem;
-}
-
-.swiss-principle dd {
-  margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.6;
-  color: var(--secondary);
-}
-
-/* Selected work (Clean Hairline Typographic Index) */
-.swiss-work-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.swiss-work-item {
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.swiss-work-item:last-child {
-  border-bottom: none;
-}
-
-.swiss-work-item a {
-  display: block;
-  padding: 1.1rem 0;
-  text-decoration: none;
-}
-
-.swiss-work-item:first-child a {
-  padding-top: 0;
-}
-
-.swiss-work-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 0.3rem;
-}
-
-.swiss-work-title {
-  font-size: 0.96875rem;
-  font-weight: 500;
-  color: var(--primary);
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-underline-offset: 4px;
-  text-decoration-thickness: 1px;
-  transition: text-decoration-color 0.15s ease;
-}
-
-.swiss-work-item a:hover .swiss-work-title {
-  text-decoration-color: var(--primary);
-}
-
-.swiss-work-domain {
-  font-size: 0.8125rem;
-  color: var(--secondary);
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.swiss-work-desc {
-  font-size: 0.9375rem;
-  line-height: 1.58;
-  color: var(--secondary);
-  margin: 0;
-}
-
-.swiss-more {
-  margin: 1.35rem 0 0;
-}
-
-/* Writing List (Conditional) */
-.swiss-writing-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.swiss-writing-item {
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.swiss-writing-item:last-child {
-  border-bottom: none;
-}
-
-.swiss-writing-item a {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1.5rem;
-  padding: 0.8rem 0;
-  text-decoration: none;
-}
-
-.swiss-writing-item:first-child a {
-  padding-top: 0;
-}
-
-.swiss-writing-title {
-  font-size: 0.96875rem;
-  font-weight: 500;
-  color: var(--primary);
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-underline-offset: 4px;
-  transition: text-decoration-color 0.15s ease;
-}
-
-.swiss-writing-item a:hover .swiss-writing-title {
-  text-decoration-color: var(--primary);
-}
-
-.swiss-writing-date {
-  font-size: 0.8125rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--secondary);
-  white-space: nowrap;
-}
-
-/* ==========================================================================
-   Single Pages (Projects, About, Posts)
-   ========================================================================== */
-
-.swiss-single .post-header {
-  margin: 0;
-}
-
-.swiss-page-header {
-  padding-bottom: 2rem;
-}
-
-.swiss-single .post-title {
-  margin-bottom: 0.45rem;
-}
-
-.swiss-single .post-description {
-  margin: 0;
-  font-size: 0.9375rem;
-  color: var(--secondary);
-  line-height: 1.55;
-}
-
-.swiss-rail-meta {
-  font-size: 0.8125rem;
-  color: var(--secondary);
-  padding-top: 0.35rem;
-}
-
-/* Sharp-cornered editorial portrait on /about/ */
-.about-page .swiss-page-header .swiss-rail {
-  position: relative;
-}
-
-.swiss-portrait {
-  position: absolute;
-  top: 0.25rem;
-  left: 0;
-  display: block;
-  width: 112px;
-  height: 112px;
-  border-radius: 0;
-  object-fit: cover;
-  object-position: center top;
-  border: 1px solid var(--border);
-  margin: 0;
-}
-
-/* Content Baseline & Links */
-.post-content.swiss-content {
-  margin: 0;
-  color: var(--content);
-  font-size: 0.96875rem;
-  line-height: 1.68;
-}
-
+/* Understated Forest-Ink Links */
+a.text-link,
 .post-content a {
-  color: var(--primary);
+  color: var(--accent);
   text-decoration: underline;
-  text-decoration-color: var(--link-underline);
+  text-decoration-color: var(--accent-underline);
   text-underline-offset: 4px;
   text-decoration-thickness: 1px;
   box-shadow: none;
   transition: text-decoration-color 0.15s ease;
 }
 
+a.text-link:hover,
 .post-content a:hover {
-  text-decoration-color: var(--primary);
+  text-decoration-color: var(--accent);
+}
+
+/* ==========================================================================
+   Header (Title-Page Restraint on /, Return Brand Link on Subpages)
+   ========================================================================== */
+
+.monograph-header {
+  background: var(--theme);
+  border-bottom: none;
+}
+
+.monograph-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  max-width: calc(var(--nav-width) + var(--gap) * 2);
+  margin: 0 auto;
+  padding: 2.75rem var(--gap) 0;
+  line-height: 1.4;
+}
+
+.monograph-nav.is-home {
+  justify-content: flex-end;
+}
+
+.monograph-nav::after {
+  content: none;
+}
+
+.monograph-brand a {
+  display: inline-block;
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.monograph-brand a:hover {
+  color: var(--accent);
+}
+
+.monograph-menu {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.monograph-menu li {
+  margin: 0;
+  padding: 0;
+}
+
+.monograph-menu a {
+  font-size: 0.95rem;
+  color: var(--secondary);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.monograph-menu a:hover {
+  color: var(--primary);
+}
+
+.monograph-menu .active {
+  color: var(--primary);
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 2px;
+}
+
+/* Quiet top rule spanning the reading measure */
+.monograph-home,
+.monograph-single {
+  border-top: 1px solid var(--border);
+  margin-top: 1.15rem;
+}
+
+/* ==========================================================================
+   Homepage (The Print Monograph)
+   ========================================================================== */
+
+.monograph-intro {
+  padding: 3.5rem 0 0;
+}
+
+.monograph-h1 {
+  font-size: clamp(1.9rem, 4.2vw, 2.2rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+  color: var(--primary);
+  margin: 0 0 0.3rem;
+}
+
+.monograph-subtitle {
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--secondary);
+  margin: 0 0 1.6rem;
+  line-height: 1.5;
+}
+
+.monograph-lead {
+  margin: 0 0 1.6rem;
+  color: var(--content);
+}
+
+.monograph-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin: 0;
+}
+
+.monograph-section {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.monograph-label {
+  font-size: 0.92rem;
+  font-weight: 500;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+  color: var(--secondary);
+  margin: 0 0 1.25rem;
+}
+
+/* How I work */
+.monograph-principles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.monograph-principles li {
+  margin: 0;
+}
+
+.monograph-principles strong {
+  font-weight: 500;
+  font-style: italic;
+  color: var(--primary);
+  margin-right: 0.3rem;
+}
+
+/* Selected work bibliography */
+.monograph-work {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.55rem;
+}
+
+.monograph-work-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.2rem;
+}
+
+.monograph-work-title {
+  font-size: 1.03rem;
+  font-weight: 500;
+}
+
+.monograph-work-domain {
+  font-style: italic;
+  font-size: 0.88rem;
+  color: var(--secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.monograph-work-desc {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.62;
+  color: var(--secondary);
+}
+
+.monograph-more {
+  margin: 1.75rem 0 0;
+  font-size: 0.96rem;
+}
+
+/* Conditional Writing list */
+.monograph-writing {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.monograph-writing li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1.25rem;
+}
+
+.monograph-date {
+  font-size: 0.88rem;
+  font-style: italic;
+  font-feature-settings: "kern" 1, "lnum" 1, "tnum" 1;
+  color: var(--secondary);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Single Pages (/about/, /projects/, and Future Essays)
+   ========================================================================== */
+
+.monograph-page-header {
+  margin: 0;
+  padding: 3rem 0 1.75rem;
+}
+
+.monograph-header-row {
+  display: flex;
+  align-items: center;
+  gap: 1.45rem;
+}
+
+.monograph-header-text {
+  min-width: 0;
+}
+
+.monograph-single .post-title {
+  margin-bottom: 0.25rem;
+}
+
+.monograph-single .post-description {
+  margin: 0;
+}
+
+.monograph-meta {
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--secondary);
+  margin-top: 0.45rem;
+  font-feature-settings: "kern" 1, "lnum" 1, "tnum" 1;
+}
+
+/* Tipped-in monograph portrait with warm paper mat on /about/ */
+.monograph-portrait-mat {
+  margin: 0;
+  padding: 4px;
+  background: var(--mat);
+  border: 1px solid var(--mat-border);
+  border-radius: 0;
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.monograph-portrait {
+  display: block;
+  width: 96px;
+  height: 96px;
+  border-radius: 0;
+  object-fit: cover;
+  object-position: center top;
+  margin: 0;
+}
+
+.post-content.monograph-content {
+  margin: 0;
+  color: var(--content);
+  font-size: 1rem;
+  line-height: 1.72;
 }
 
 .post-content a.anchor {
   text-decoration: none;
   color: var(--secondary);
-  opacity: 0.5;
+  opacity: 0.45;
 }
 
-/* Projects Page: Swiss 2-Column Domain Catalog (Pure CSS Grid) */
-.projects-page .swiss-content {
-  display: grid;
-  grid-template-columns: var(--rail-width) minmax(0, 1fr);
-  column-gap: var(--grid-gap);
-  align-items: start;
+/* Projects Page: Book Table-of-Contents Index */
+.projects-page .monograph-page-header {
+  padding-bottom: 1.5rem;
 }
 
-.projects-page .swiss-content > h2 {
-  grid-column: 1;
+.projects-page .monograph-content h2 {
   scroll-margin-top: 2rem;
-  margin: 0;
-  padding: 2rem 0 2rem;
-  border-top: 1px solid var(--border);
-  font-size: 0.875rem;
-  font-weight: 400;
-  letter-spacing: 0;
-  line-height: 1.55;
+  font-size: 0.92rem;
+  font-weight: 500;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
   color: var(--secondary);
-}
-
-.projects-page .swiss-content > ul {
-  grid-column: 2;
-  list-style: none;
-  margin: 0;
-  padding: 2rem 0 1.75rem;
+  margin: 2.35rem 0 0.85rem;
+  padding-top: 1.75rem;
   border-top: 1px solid var(--border);
 }
 
-.projects-page .swiss-content > ul > li {
+.projects-page .monograph-content h2:first-child {
+  margin-top: 0;
+}
+
+.projects-page .monograph-content ul {
+  list-style: none;
+  padding-inline-start: 0;
   margin: 0;
-  padding: 0.7rem 0;
+}
+
+.projects-page .monograph-content li {
+  margin: 0;
+  padding: 0.65rem 0;
   border-bottom: 1px solid var(--border-subtle);
-  font-size: 0.96875rem;
-  font-weight: 400;
+  font-size: 1rem;
   color: var(--primary);
   line-height: 1.5;
 }
 
-.projects-page .swiss-content > ul > li:first-child {
+.projects-page .monograph-content li:first-child {
   padding-top: 0;
 }
 
-.projects-page .swiss-content > ul > li:last-child {
+.projects-page .monograph-content li:last-child {
   border-bottom: none;
   padding-bottom: 0;
 }
 
-/* About Page: Swiss 2-Column Bio + Timeline (Pure CSS Grid) */
-.about-page .swiss-page-header {
-  padding-bottom: 1.5rem;
+/* About Page: Bio + Career Monograph Timeline */
+.about-page .monograph-page-header {
+  padding-bottom: 1.85rem;
 }
 
-.about-page .swiss-content {
-  display: grid;
-  grid-template-columns: var(--rail-width) minmax(0, 1fr);
-  column-gap: var(--grid-gap);
-  align-items: start;
+.about-page .monograph-content p {
+  margin: 0 0 1.2rem;
 }
 
-.about-page .swiss-content > p {
-  grid-column: 2;
-  margin: 0 0 1.15rem;
-  max-width: 58ch;
-}
-
-.about-page .swiss-content > p:has(+ h2) {
-  margin-bottom: 2.25rem;
-}
-
-.about-page .swiss-content > h2 {
-  grid-column: 1;
+.about-page .monograph-content h2 {
   scroll-margin-top: 2rem;
-  margin: 0;
-  padding: 2rem 0 0;
-  border-top: 1px solid var(--border);
-  font-size: 0.875rem;
-  font-weight: 400;
-  letter-spacing: 0;
-  line-height: 1.55;
+  font-size: 0.92rem;
+  font-weight: 500;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
   color: var(--secondary);
-}
-
-.about-page .swiss-content > h2 + ul,
-.about-page .swiss-content > h2 + p {
-  grid-column: 2;
-  max-width: none;
-  width: 100%;
-  margin: 0;
-  padding: 2rem 0 1.75rem;
+  margin: 2.5rem 0 1rem;
+  padding-top: 1.85rem;
   border-top: 1px solid var(--border);
 }
 
-.about-page .swiss-content > ul {
+.about-page .monograph-content ul {
   list-style: none;
+  padding-inline-start: 0;
+  margin: 0;
 }
 
-.about-page .swiss-content > ul > li {
+.about-page .monograph-content li {
   margin: 0;
   padding: 0.65rem 0;
   border-bottom: 1px solid var(--border-subtle);
-  font-size: 0.95rem;
-  line-height: 1.55;
-  color: var(--content);
+  font-size: 0.97rem;
+  line-height: 1.58;
 }
 
-.about-page .swiss-content > ul > li:first-child {
+.about-page .monograph-content li:first-child {
   padding-top: 0;
 }
 
-.about-page .swiss-content > ul > li:last-child {
+.about-page .monograph-content li:last-child {
   border-bottom: none;
   padding-bottom: 0;
 }
 
-.about-page .swiss-content > ul > li strong {
+.about-page .monograph-content li strong {
   font-weight: 500;
   color: var(--primary);
 }
 
-.about-page .swiss-content > ul > li em {
-  font-style: normal;
-  font-variant-numeric: tabular-nums;
-  font-size: 0.84rem;
+.about-page .monograph-content li em {
+  font-style: italic;
+  font-feature-settings: "kern" 1, "lnum" 1, "tnum" 1;
+  font-size: 0.88rem;
   color: var(--secondary);
   white-space: nowrap;
 }
 
-/* Regular Posts & Articles (Aligned to Same Right Column) */
-.swiss-single:not(.projects-page):not(.about-page) .swiss-content {
-  display: grid;
-  grid-template-columns: var(--rail-width) minmax(0, 1fr);
-  column-gap: var(--grid-gap);
-  padding-top: 2rem;
+/* Standard Essays & Posts */
+.monograph-single:not(.projects-page):not(.about-page) .monograph-content {
+  padding-top: 1.5rem;
   border-top: 1px solid var(--border);
 }
 
-.swiss-single:not(.projects-page):not(.about-page) .swiss-content > * {
-  grid-column: 2;
+.monograph-single:not(.projects-page):not(.about-page) .monograph-content h2 {
+  font-size: 1.35rem;
+  font-weight: 500;
+  margin: 2.25rem 0 0.85rem;
 }
 
-.swiss-single:not(.projects-page):not(.about-page) .swiss-content h2 {
-  font-size: 1.2rem;
+.monograph-single:not(.projects-page):not(.about-page) .monograph-content h3 {
+  font-size: 1.12rem;
   font-weight: 500;
-  margin: 2rem 0 0.75rem;
-}
-
-.swiss-single:not(.projects-page):not(.about-page) .swiss-content h3 {
-  font-size: 1.05rem;
-  font-weight: 500;
-  margin: 1.5rem 0 0.5rem;
+  margin: 1.65rem 0 0.55rem;
 }
 
 .post-content blockquote {
-  margin: 1.25rem 0;
-  padding: 0 0 0 1.1rem;
+  margin: 1.5rem 0;
+  padding: 0 0 0 1.2rem;
   border-inline-start: 2px solid var(--tertiary);
+  font-style: italic;
   color: var(--secondary);
 }
 
 .post-content hr {
-  margin: 2rem 0;
+  margin: 2.25rem 0;
   height: 1px;
   background: var(--border);
   border: 0;
@@ -628,13 +550,15 @@ samp {
 
 /* Blog List Page (/posts/) */
 .page-header {
+  border-top: 1px solid var(--border);
+  margin-top: 1.15rem;
   padding-top: 3rem;
   margin-bottom: 2rem;
 }
 
 .page-header h1 {
-  font-size: 1.5rem;
-  font-weight: 500;
+  font-size: clamp(1.9rem, 4.2vw, 2.2rem);
+  font-weight: 400;
 }
 
 .post-entry {
@@ -651,111 +575,70 @@ samp {
 }
 
 /* ==========================================================================
-   Footer (Aligned to Swiss Grid, Zero Theme Attribution Chrome)
+   Footer Colophon
    ========================================================================== */
 
-.footer.swiss-footer {
+.footer.monograph-footer {
   max-width: calc(var(--main-width) + var(--gap) * 2);
   width: 100%;
   margin: 0 auto;
-  padding: 0 var(--gap) 2.5rem;
+  padding: 0 var(--gap) 3rem;
   text-align: left;
-  font-size: 0.8125rem;
+  font-size: 0.88rem;
   color: var(--secondary);
 }
 
-.swiss-footer span {
+.monograph-footer span {
   margin: 0;
 }
 
-.swiss-footer-inner {
-  display: grid;
-  grid-template-columns: var(--rail-width) minmax(0, 1fr);
-  column-gap: var(--grid-gap);
-  padding-top: 1.5rem;
+.monograph-footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 1.35rem;
   border-top: 1px solid var(--border);
 }
 
+.monograph-place {
+  font-style: italic;
+}
+
 /* ==========================================================================
-   Responsive Collapse (Mobile & Narrow Tablets)
+   Responsive Adjustments
    ========================================================================== */
 
-@media (max-width: 720px) {
+@media (max-width: 600px) {
   :root {
     --gap: 1.25rem;
   }
 
-  .swiss-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    padding: 1.5rem var(--gap) 1rem;
+  body,
+  .list {
+    font-size: 16.5px;
   }
 
-  .swiss-nav-menu {
-    gap: 1.25rem;
+  .monograph-nav {
+    padding-top: 1.75rem;
   }
 
-  .swiss-row,
-  .projects-page .swiss-content,
-  .about-page .swiss-content,
-  .swiss-single:not(.projects-page):not(.about-page) .swiss-content,
-  .swiss-footer-inner {
-    grid-template-columns: 1fr;
-    column-gap: 0;
+  .monograph-intro,
+  .monograph-page-header {
+    padding-top: 2.25rem;
   }
 
-  .swiss-row {
-    gap: 0.85rem;
-    padding: 1.75rem 0;
-  }
-
-  .swiss-hero,
-  .swiss-page-header {
-    padding-top: 2rem;
-  }
-
-  .swiss-hero .swiss-rail-label {
-    padding-top: 0;
-  }
-
-  .swiss-portrait {
-    position: static;
-    width: 84px;
-    height: 84px;
-    margin-bottom: 0.25rem;
-  }
-
-  .swiss-work-head {
+  .monograph-work-head {
     flex-direction: column;
-    gap: 0.15rem;
+    gap: 0.1rem;
   }
 
-  .projects-page .swiss-content > h2,
-  .projects-page .swiss-content > ul,
-  .about-page .swiss-content > p,
-  .about-page .swiss-content > h2,
-  .about-page .swiss-content > h2 + ul,
-  .about-page .swiss-content > h2 + p,
-  .swiss-single:not(.projects-page):not(.about-page) .swiss-content > * {
-    grid-column: 1;
+  .monograph-header-row {
+    gap: 1.1rem;
   }
 
-  .projects-page .swiss-content > h2,
-  .about-page .swiss-content > h2 {
-    padding: 1.75rem 0 0.75rem;
-  }
-
-  .projects-page .swiss-content > ul,
-  .about-page .swiss-content > h2 + ul,
-  .about-page .swiss-content > h2 + p {
-    border-top: none;
-    padding: 0 0 1.5rem;
-  }
-
-  .swiss-footer-inner {
-    display: flex;
-    justify-content: space-between;
+  .monograph-portrait {
+    width: 76px;
+    height: 76px;
   }
 }
 
@@ -766,7 +649,7 @@ samp {
 @media print {
   @page {
     size: A4;
-    margin: 15mm;
+    margin: 16mm;
   }
 
   html,
@@ -774,14 +657,20 @@ samp {
   .list {
     background: #FFFFFF !important;
     color: #111111 !important;
-    font-size: 10pt !important;
-    line-height: 1.45 !important;
+    font-size: 10.5pt !important;
+    line-height: 1.5 !important;
   }
 
-  .header,
-  .footer,
+  .monograph-header,
+  .monograph-footer,
   .anchor {
     display: none !important;
+  }
+
+  .monograph-home,
+  .monograph-single {
+    border-top: none !important;
+    margin-top: 0 !important;
   }
 
   .main {

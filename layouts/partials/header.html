@@ -1,12 +1,14 @@
-<header class="header">
-    <nav class="nav swiss-nav" aria-label="Primary">
-        <div class="swiss-nav-brand">
+<header class="header monograph-header">
+    <nav class="nav monograph-nav{{ if .IsHome }} is-home{{ end }}" aria-label="Primary">
+        {{- if not .IsHome }}
+        <div class="monograph-brand">
             <a href="{{ "" | absLangURL }}" accesskey="h" title="{{ site.Title }} (Alt + H)">
                 {{- site.Title -}}
             </a>
         </div>
+        {{- end }}
         {{- $currentPage := . }}
-        <ul class="swiss-nav-menu">
+        <ul class="monograph-menu">
             {{- range site.Menus.main }}
             {{- $menu_item_url := (cond (strings.HasSuffix .URL "/") .URL (printf "%s/" .URL) ) | absLangURL }}
             {{- $page_url := $currentPage.Permalink | absLangURL }}
