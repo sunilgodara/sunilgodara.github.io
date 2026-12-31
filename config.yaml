@@ -23,7 +23,9 @@ params:
   mainSections:
     - posts
 
-  defaultTheme: auto # auto, dark, light
+  defaultTheme: auto # silently follows visitor OS light/dark preference
+  disableThemeToggle: true
+  disableScrollToTop: true
   ShowReadingTime: true
   ShowShareButtons: false
   ShowBreadCrumbs: true
@@ -32,11 +34,12 @@ params:
   ShowRssButtonInSectionTermList: true
 
   assets:
+    favicon: "images/favicon-32x32.png"
     favicon16x16: "images/favicon-16x16.png"
     favicon32x32: "images/favicon-32x32.png"
     apple_touch_icon: "images/apple-touch-icon.png"
-    theme_color: "#FAF9F6"
-    msapplication_TileColor: "#1E3A5F"
+    theme_color: "#FFFFFF"
+    msapplication_TileColor: "#141414"
 
   # Home page uses custom executive hybrid layout (layouts/index.html)
   profileMode:

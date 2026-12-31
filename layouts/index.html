@@ -1,111 +1,127 @@
 {{- define "main" }}
-<div class="home-executive">
+<div class="swiss-page">
 
-  {{- /* 1. Executive Hero */ -}}
-  <section class="hero-section" aria-labelledby="hero-heading">
-    <h1 id="hero-heading" class="hero-title">Sunil Kumar</h1>
-    <p class="hero-role">Applied AI &amp; ML Systems</p>
-    <p class="hero-bio">
-      I build and lead teams that ship applied AI and ML systems for pricing, operations, insurance, and risk. Across 13 years in marketplace, mobility, insurance, and financial services, the focus stays constant: turn ambiguous business problems into reliable decisions.
-    </p>
-    {{- with site.Params.socialIcons }}
-    <div class="hero-actions" aria-label="Links">
-      {{- range . }}
-      {{- $url := trim .url " " }}
-      {{- $isExternal := or (strings.HasPrefix $url "http://") (strings.HasPrefix $url "https://") }}
-      <a class="hero-action-link"
-         href="{{ $url | safeURL }}"
-         {{- if $isExternal }} target="_blank" rel="noopener noreferrer me"{{- end }}
-         aria-label="{{ .title | default (.name | title) }}">
-        <span class="hero-action-icon" aria-hidden="true">{{ partial "svg.html" . }}</span>
-        <span>{{ .title | default (.name | title) }}</span>
-      </a>
+  {{- /* 1. Intro */ -}}
+  <section class="swiss-row swiss-hero" aria-labelledby="hero-heading">
+    <div class="swiss-rail">
+      <p class="swiss-rail-label">Applied AI &amp; ML Systems</p>
+    </div>
+    <div class="swiss-body">
+      <h1 id="hero-heading" class="swiss-h1">Sunil Kumar</h1>
+      <p class="swiss-lead">
+        I build and lead teams that ship applied AI and ML systems for pricing, operations, insurance, and risk. Across 13 years in marketplace, mobility, insurance, and financial services, the focus stays constant: turn ambiguous business problems into reliable decisions.
+      </p>
+      {{- with site.Params.socialIcons }}
+      <nav class="swiss-inline-links" aria-label="Links">
+        {{- range . }}
+        {{- $url := trim .url " " }}
+        {{- $isExternal := or (strings.HasPrefix $url "http://") (strings.HasPrefix $url "https://") }}
+        <a href="{{ $url | safeURL }}"{{- if $isExternal }} target="_blank" rel="noopener noreferrer me"{{- end }}>
+          {{- .title | default (.name | title) -}}
+        </a>
+        {{- end }}
+      </nav>
       {{- end }}
     </div>
-    {{- end }}
   </section>
 
-  {{- /* 2. How I Work Strip */ -}}
-  <section class="home-section philosophy-section" aria-labelledby="philosophy-heading">
-    <div class="section-header">
-      <h2 id="philosophy-heading" class="section-eyebrow">How I Work</h2>
+  {{- /* 2. How I work */ -}}
+  <section class="swiss-row" aria-labelledby="how-heading">
+    <div class="swiss-rail">
+      <h2 id="how-heading" class="swiss-rail-heading">How I work</h2>
     </div>
-    <div class="philosophy-grid">
-      <div class="philosophy-item">
-        <span class="philosophy-num" aria-hidden="true">01</span>
-        <h3>The problem</h3>
-        <p>Be clear on what decision needs to change before building anything.</p>
-      </div>
-      <div class="philosophy-item">
-        <span class="philosophy-num" aria-hidden="true">02</span>
-        <h3>Simple first</h3>
-        <p>Use the simplest model or rule that solves the problem well.</p>
-      </div>
-      <div class="philosophy-item">
-        <span class="philosophy-num" aria-hidden="true">03</span>
-        <h3>Noisy data</h3>
-        <p>Test how the system fails when real inputs are messy or missing.</p>
-      </div>
-    </div>
-  </section>
-
-  {{- /* 3. Selected Work (2x2 Domain Grid, stats-free) */ -}}
-  <section class="home-section impact-section" aria-labelledby="impact-heading">
-    <div class="section-header">
-      <h2 id="impact-heading" class="section-eyebrow">Selected Work</h2>
-      <a class="section-more" href="{{ "projects/" | relURL }}">All projects &rarr;</a>
-    </div>
-    <div class="impact-grid">
-      <a class="impact-card" href="{{ "projects/#e-commerce-mobility" | relURL }}">
-        <span class="impact-tag">Mobility / E-Commerce</span>
-        <h3>Pricing &amp; Delivery Systems</h3>
-        <p>Dynamic pricing for rental mobility and order-to-delivery timing predictions built to adapt to live network shifts.</p>
-        <span class="impact-cta">View projects <span class="impact-arrow" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="impact-card" href="{{ "projects/#insurance-agentic-systems" | relURL }}">
-        <span class="impact-tag">Insurance / Agentic AI</span>
-        <h3>Claims &amp; Document Workflows</h3>
-        <p>Agent-assisted claims workflows covering document extraction, claim structuring, code mapping, and structured evaluation harnesses.</p>
-        <span class="impact-cta">View projects <span class="impact-arrow" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="impact-card" href="{{ "projects/#financial-services-security" | relURL }}">
-        <span class="impact-tag">Financial Services / Security</span>
-        <h3>Financial Crime &amp; Access Control</h3>
-        <p>Anti-financial-crime sanctions screening, information security AI solutions, and role management advisory in regulated banking.</p>
-        <span class="impact-cta">View projects <span class="impact-arrow" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="impact-card" href="{{ "projects/#web-hosting-manufacturing-retail" | relURL }}">
-        <span class="impact-tag">Classification / Retention</span>
-        <h3>Taxonomy &amp; Retention Models</h3>
-        <p>Multi-class website content classification, customer churn prediction, and earlier applied ML across manufacturing and retail sensors.</p>
-        <span class="impact-cta">View projects <span class="impact-arrow" aria-hidden="true">&rarr;</span></span>
-      </a>
+    <div class="swiss-body">
+      <dl class="swiss-principles">
+        <div class="swiss-principle">
+          <dt>The problem</dt>
+          <dd>Be clear on what decision needs to change before building anything.</dd>
+        </div>
+        <div class="swiss-principle">
+          <dt>Simple first</dt>
+          <dd>Use the simplest model or rule that solves the problem well.</dd>
+        </div>
+        <div class="swiss-principle">
+          <dt>Noisy data</dt>
+          <dd>Test how the system fails when real inputs are messy or missing.</dd>
+        </div>
+      </dl>
     </div>
   </section>
 
-  {{- /* 4. Recent Writing (Conditional: hidden when 0 published posts) */ -}}
+  {{- /* 3. Selected work */ -}}
+  <section class="swiss-row" aria-labelledby="work-heading">
+    <div class="swiss-rail">
+      <h2 id="work-heading" class="swiss-rail-heading">Selected work</h2>
+    </div>
+    <div class="swiss-body">
+      <ul class="swiss-work-list">
+        <li class="swiss-work-item">
+          <a href="{{ "projects/#e-commerce-mobility" | relURL }}">
+            <div class="swiss-work-head">
+              <span class="swiss-work-title">Pricing &amp; Delivery Systems</span>
+              <span class="swiss-work-domain">Mobility / E-Commerce</span>
+            </div>
+            <p class="swiss-work-desc">Dynamic pricing for rental mobility and order-to-delivery timing predictions built to adapt to live network shifts.</p>
+          </a>
+        </li>
+        <li class="swiss-work-item">
+          <a href="{{ "projects/#insurance-agentic-systems" | relURL }}">
+            <div class="swiss-work-head">
+              <span class="swiss-work-title">Claims &amp; Document Workflows</span>
+              <span class="swiss-work-domain">Insurance / Agentic AI</span>
+            </div>
+            <p class="swiss-work-desc">Agent-assisted claims workflows covering document extraction, claim structuring, code mapping, and structured evaluation harnesses.</p>
+          </a>
+        </li>
+        <li class="swiss-work-item">
+          <a href="{{ "projects/#financial-services-security" | relURL }}">
+            <div class="swiss-work-head">
+              <span class="swiss-work-title">Financial Crime &amp; Access Control</span>
+              <span class="swiss-work-domain">Financial Services / Security</span>
+            </div>
+            <p class="swiss-work-desc">Anti-financial-crime sanctions screening, information security AI solutions, and role management advisory in regulated banking.</p>
+          </a>
+        </li>
+        <li class="swiss-work-item">
+          <a href="{{ "projects/#web-hosting-manufacturing-retail" | relURL }}">
+            <div class="swiss-work-head">
+              <span class="swiss-work-title">Taxonomy &amp; Retention Models</span>
+              <span class="swiss-work-domain">Classification / Retention</span>
+            </div>
+            <p class="swiss-work-desc">Multi-class website content classification, customer churn prediction, and earlier applied ML across manufacturing and retail sensors.</p>
+          </a>
+        </li>
+      </ul>
+      <p class="swiss-more">
+        <a href="{{ "projects/" | relURL }}">View all projects</a>
+      </p>
+    </div>
+  </section>
+
+  {{- /* 4. Writing (Conditional: hidden when 0 published posts) */ -}}
   {{- $posts := where site.RegularPages "Section" "posts" }}
   {{- $posts = where $posts "Draft" false }}
   {{- if gt (len $posts) 0 }}
-  <section class="home-section writing-section" aria-labelledby="writing-heading">
-    <div class="section-header">
-      <h2 id="writing-heading" class="section-eyebrow">Recent Writing</h2>
-      <a class="section-more" href="{{ "posts/" | relURL }}">All writing &rarr;</a>
+  <section class="swiss-row" aria-labelledby="writing-heading">
+    <div class="swiss-rail">
+      <h2 id="writing-heading" class="swiss-rail-heading">Writing</h2>
     </div>
-    <div class="writing-list">
-      {{- range first 3 $posts }}
-      <a class="writing-item" href="{{ .RelPermalink }}">
-        <div class="writing-item-main">
-          <h3 class="writing-title">{{ .Title }}</h3>
-          {{- with .Description }}
-          <p class="writing-desc">{{ . }}</p>
-          {{- end }}
-        </div>
-        {{- if not .Date.IsZero }}
-        <time class="writing-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+    <div class="swiss-body">
+      <ul class="swiss-writing-list">
+        {{- range first 3 $posts }}
+        <li class="swiss-writing-item">
+          <a href="{{ .RelPermalink }}">
+            <span class="swiss-writing-title">{{ .Title }}</span>
+            {{- if not .Date.IsZero }}
+            <time class="swiss-writing-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2006" }}</time>
+            {{- end }}
+          </a>
+        </li>
         {{- end }}
-      </a>
-      {{- end }}
+      </ul>
+      <p class="swiss-more">
+        <a href="{{ "posts/" | relURL }}">All writing</a>
+      </p>
     </div>
   </section>
   {{- end }}

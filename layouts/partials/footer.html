@@ -1,0 +1,27 @@
+{{- if not (.Param "hideFooter") }}
+<footer class="footer swiss-footer">
+    <div class="swiss-footer-inner">
+        <span class="swiss-footer-left">{{ site.Copyright | default (printf "© %d %s" now.Year site.Title) }}</span>
+        <span class="swiss-footer-right">Berlin</span>
+    </div>
+</footer>
+{{- end }}
+
+{{- partial "extend_footer.html" . }}
+
+<script>
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            var id = this.getAttribute("href").substr(1);
+            var target = id ? document.querySelector(`[id='${decodeURIComponent(id)}']`) : null;
+            if (!target) return;
+            e.preventDefault();
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                target.scrollIntoView({ behavior: "smooth" });
+            } else {
+                target.scrollIntoView();
+            }
+            history.pushState(null, null, `#${id}`);
+        });
+    });
+</script>

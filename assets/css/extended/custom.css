@@ -1,47 +1,54 @@
 /* ==========================================================================
-   sunilgodara.com: Executive Editorial Theme Override for PaperMod
+   sunilgodara.com: Asymmetric Swiss Grid
+   Single typeface (IBM Plex Sans), monochrome gallery palette, zero ornament.
    ========================================================================== */
 
 :root {
-  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
-    Consolas, monospace;
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    monospace;
 
-  /* Container geometry */
-  --main-width: 820px;
-  --nav-width: 960px;
-  --radius: 8px;
+  /* Swiss Grid geometry */
+  --nav-width: 800px;
+  --main-width: 800px;
+  --rail-width: 180px;
+  --grid-gap: 3rem;
+  --gap: 2rem;
+  --header-height: 76px;
+  --footer-height: 72px;
+  --radius: 0px;
 
-  /* Warm editorial light palette */
-  --theme: #FAF9F6;           /* Warm off-white background */
-  --entry: #FFFFFF;           /* Elevated card surface */
-  --primary: #18181B;         /* Deep charcoal ink */
-  --secondary: #52525B;       /* Muted slate for subtitles/metadata */
-  --tertiary: #E4E4E7;        /* Subtle borders and dividers */
-  --content: #27272A;         /* Body copy */
-  --accent: #1E3A5F;          /* Deep navy accent for links/highlights */
-  --accent-subtle: #F0F4F8;   /* Soft tint for tags/callouts */
-  --border: #E4E4E7;
-  --code-bg: #F2F1EC;
+  /* Monochrome gallery light palette */
+  --theme: #FFFFFF;
+  --entry: #FFFFFF;
+  --primary: #141414;
+  --content: #262626;
+  --secondary: #6E6E6E;
+  --tertiary: #D8D8D8;
+  --border: #E5E5E5;
+  --border-subtle: #F0F0F0;
+  --code-bg: #F6F6F6;
+  --link-underline: rgba(20, 20, 20, 0.28);
+  color-scheme: light;
 }
 
 :root[data-theme="dark"],
 .dark {
-  --theme: #141517;
-  --entry: #1E2024;
-  --primary: #F4F4F5;
-  --secondary: #A1A1AA;
-  --tertiary: #2E3138;
-  --content: #D4D4D8;
-  --accent: #7DD3FC;
-  --accent-subtle: #1E293B;
-  --border: #2E3138;
-  --code-bg: #1E2024;
+  --theme: #111111;
+  --entry: #111111;
+  --primary: #F2F2F2;
+  --content: #D4D4D4;
+  --secondary: #8A8A8A;
+  --tertiary: #2C2C2C;
+  --border: #262626;
+  --border-subtle: #1C1C1C;
+  --code-bg: #1A1A1A;
+  --link-underline: rgba(242, 242, 242, 0.3);
+  color-scheme: dark;
 }
 
-/* Ensure PaperMod's list body uses our warm/dark theme canvas instead of --code-bg */
+/* Base Canvas & Typography */
 body,
 .list,
 [data-theme="dark"] .list,
@@ -49,8 +56,9 @@ body,
   background: var(--theme);
   color: var(--content);
   font-family: var(--font-sans);
-  font-size: 16.5px;
-  line-height: 1.68;
+  font-size: 15.5px;
+  line-height: 1.65;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -61,8 +69,9 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   color: var(--primary);
+  font-weight: 500;
   letter-spacing: -0.015em;
 }
 
@@ -73,498 +82,541 @@ samp {
   font-family: var(--font-mono);
 }
 
+.main {
+  max-width: calc(var(--main-width) + var(--gap) * 2);
+  padding: 0 var(--gap) 3.5rem;
+  min-height: calc(100vh - var(--header-height) - var(--footer-height));
+}
+
 /* ==========================================================================
-   Header & Navigation
+   Header (Aligned to the Swiss 2-Column Vertical Axis)
    ========================================================================== */
 
 .header {
-  border-bottom: 1px solid var(--border);
   background: var(--theme);
+  border-bottom: none;
 }
 
-.nav {
-  align-items: center;
-  min-height: var(--header-height);
+.swiss-nav {
+  display: grid;
+  grid-template-columns: var(--rail-width) minmax(0, 1fr);
+  column-gap: var(--grid-gap);
+  align-items: baseline;
+  max-width: calc(var(--nav-width) + var(--gap) * 2);
+  margin: 0 auto;
+  padding: 2.25rem var(--gap) 1.5rem;
   line-height: 1.4;
-  padding-top: 0.5rem;
-  padding-bottom: 0.5rem;
 }
 
-.logo {
-  align-items: center;
-  gap: 0.45rem;
-}
-
-.logo a {
-  font-family: var(--font-serif);
-  font-size: 1.25rem;
+.swiss-nav-brand a {
+  display: inline-block;
+  font-size: 0.96875rem;
   font-weight: 500;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.01em;
   color: var(--primary);
-  transition: color 0.15s ease;
+  text-decoration: none;
 }
 
-.logo a:hover {
-  color: var(--accent);
+.swiss-nav-brand a:hover {
+  opacity: 0.7;
 }
 
-button#theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.35rem;
-  border-radius: 6px;
-  color: var(--secondary);
-  transition: color 0.15s ease, background-color 0.15s ease;
-}
-
-button#theme-toggle:hover {
-  color: var(--primary);
-  background: var(--accent-subtle);
-}
-
-#menu {
-  align-items: center;
+.swiss-nav-menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 1.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
   overflow: visible;
-  padding: 0.25rem 0;
 }
 
-#menu a {
-  font-size: 0.925rem;
-  font-weight: 500;
+.swiss-nav-menu li {
+  margin: 0;
+  padding: 0;
+}
+
+.swiss-nav-menu a {
+  font-size: 0.9375rem;
+  font-weight: 400;
   color: var(--secondary);
+  text-decoration: none;
   transition: color 0.15s ease;
 }
 
-#menu a:hover {
+.swiss-nav-menu a:hover {
   color: var(--primary);
 }
 
-#menu .active {
+.swiss-nav-menu .active {
   color: var(--primary);
-  font-weight: 600;
-  border-bottom: 2px solid var(--accent);
-  padding-bottom: 3px;
+  font-weight: 500;
+  border-bottom: 1px solid var(--primary);
+  padding-bottom: 2px;
 }
 
 /* ==========================================================================
-   Executive Homepage Layout (layouts/index.html)
+   Shared Swiss Grid Primitives
    ========================================================================== */
 
-.home-executive {
-  width: 100%;
-}
-
-/* Hero Section */
-.hero-section {
-  padding: 3.5rem 0 2.5rem;
-  text-align: left;
-}
-
-.hero-title {
-  font-family: var(--font-serif);
-  font-size: clamp(2.45rem, 5vw, 3.2rem);
-  font-weight: 500;
-  letter-spacing: -0.025em;
-  line-height: 1.08;
-  color: var(--primary);
-  margin: 0 0 0.65rem;
-}
-
-.hero-role {
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: var(--accent);
-  letter-spacing: -0.01em;
-  margin: 0 0 1.4rem;
-}
-
-.hero-bio {
-  max-width: 68ch;
-  font-size: 1.0625rem;
-  line-height: 1.72;
-  color: var(--content);
-  margin: 0 0 1.85rem;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.7rem;
-}
-
-.hero-action-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.52rem 0.95rem;
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: var(--primary);
-  background: var(--entry);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  text-decoration: none;
-  transition: border-color 0.18s ease, color 0.18s ease,
-    background-color 0.18s ease, transform 0.18s ease;
-}
-
-.hero-action-link:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  transform: translateY(-1px);
-}
-
-.hero-action-primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #FAF9F6;
-}
-
-.hero-action-primary:hover {
-  color: #FAF9F6;
-  opacity: 0.92;
-  border-color: var(--accent);
-}
-
-:root[data-theme="dark"] .hero-action-primary,
-.dark .hero-action-primary {
-  color: #141517;
-}
-
-:root[data-theme="dark"] .hero-action-primary:hover,
-.dark .hero-action-primary:hover {
-  color: #141517;
-}
-
-.hero-action-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.hero-action-icon svg {
-  width: 16px;
-  height: 16px;
-  display: block;
-}
-
-/* Home Sections Shared Chrome */
-.home-section {
-  padding: 2.35rem 0;
+.swiss-row {
+  display: grid;
+  grid-template-columns: var(--rail-width) minmax(0, 1fr);
+  column-gap: var(--grid-gap);
+  align-items: start;
+  padding: 2.25rem 0;
   border-top: 1px solid var(--border);
 }
 
-.section-header {
+.swiss-hero,
+.swiss-page-header {
+  border-top: none;
+  padding-top: 3rem;
+}
+
+.swiss-rail {
+  min-width: 0;
+}
+
+.swiss-body {
+  min-width: 0;
+}
+
+.swiss-rail-label,
+.swiss-rail-heading {
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: 0;
+  color: var(--secondary);
+  margin: 0;
+}
+
+.swiss-hero .swiss-rail-label {
+  padding-top: 0.35rem;
+}
+
+.swiss-h1 {
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--primary);
+  margin: 0 0 1rem;
+}
+
+.swiss-lead {
+  font-size: 1rem;
+  line-height: 1.68;
+  color: var(--content);
+  margin: 0 0 1.5rem;
+  max-width: 58ch;
+}
+
+/* Plain typographic inline links */
+.swiss-inline-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.swiss-inline-links a,
+.swiss-more a {
+  font-size: 0.9375rem;
+  color: var(--primary);
+  text-decoration: underline;
+  text-decoration-color: var(--link-underline);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 0.15s ease;
+}
+
+.swiss-inline-links a:hover,
+.swiss-more a:hover {
+  text-decoration-color: var(--primary);
+}
+
+/* ==========================================================================
+   Homepage Sections
+   ========================================================================== */
+
+/* How I work (Definition List) */
+.swiss-principles {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.swiss-principle {
+  margin: 0;
+}
+
+.swiss-principle dt {
+  font-size: 0.96875rem;
+  font-weight: 500;
+  color: var(--primary);
+  margin: 0 0 0.2rem;
+}
+
+.swiss-principle dd {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--secondary);
+}
+
+/* Selected work (Clean Hairline Typographic Index) */
+.swiss-work-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.swiss-work-item {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.swiss-work-item:last-child {
+  border-bottom: none;
+}
+
+.swiss-work-item a {
+  display: block;
+  padding: 1.1rem 0;
+  text-decoration: none;
+}
+
+.swiss-work-item:first-child a {
+  padding-top: 0;
+}
+
+.swiss-work-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 1.35rem;
+  margin-bottom: 0.3rem;
 }
 
-.section-eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
+.swiss-work-title {
+  font-size: 0.96875rem;
   font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--secondary);
-  margin: 0;
-}
-
-.section-more {
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--accent);
-  text-decoration: none;
-  transition: opacity 0.15s ease;
-}
-
-.section-more:hover {
+  color: var(--primary);
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 0.15s ease;
 }
 
-/* Engineering Philosophy Strip (Open Editorial 3-Column Layout) */
-.philosophy-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
+.swiss-work-item a:hover .swiss-work-title {
+  text-decoration-color: var(--primary);
 }
 
-.philosophy-item {
-  background: transparent;
-  border: none;
-  border-radius: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.philosophy-num {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 500;
-  color: var(--accent);
-  margin-bottom: 0.45rem;
-}
-
-.philosophy-item h3 {
-  font-family: var(--font-serif);
-  font-size: 1.2rem;
-  font-weight: 500;
-  color: var(--primary);
-  margin: 0 0 0.4rem;
-  letter-spacing: -0.01em;
-}
-
-.philosophy-item p {
-  font-size: 0.935rem;
-  line-height: 1.6;
-  color: var(--secondary);
-  margin: 0;
-}
-
-/* Selected Impact (2x2 Grid) */
-.impact-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.25rem;
-}
-
-.impact-card {
-  display: flex;
-  flex-direction: column;
-  background: var(--entry);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 1.35rem;
-  text-decoration: none;
-  transition: border-color 0.2s ease, transform 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.impact-card:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.045);
-}
-
-:root[data-theme="dark"] .impact-card:hover,
-.dark .impact-card:hover {
-  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.28);
-}
-
-.impact-tag {
-  display: inline-block;
-  align-self: flex-start;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  color: var(--accent);
-  background: var(--accent-subtle);
-  padding: 0.2rem 0.55rem;
-  border-radius: 4px;
-  margin-bottom: 0.85rem;
-}
-
-.impact-card h3 {
-  font-family: var(--font-serif);
-  font-size: 1.25rem;
-  font-weight: 500;
-  color: var(--primary);
-  margin: 0 0 0.45rem;
-  letter-spacing: -0.01em;
-}
-
-.impact-card p {
-  font-size: 0.925rem;
-  line-height: 1.58;
-  color: var(--secondary);
-  margin: 0 0 1.1rem;
-  flex: 1;
-}
-
-.impact-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--accent);
-}
-
-.impact-arrow {
-  display: inline-block;
-  transition: transform 0.18s ease;
-}
-
-.impact-card:hover .impact-arrow {
-  transform: translateX(3px);
-}
-
-/* Recent Writing List */
-.writing-list {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--entry);
-  overflow: hidden;
-}
-
-.writing-item {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1.5rem;
-  padding: 1.1rem 1.25rem;
-  text-decoration: none;
-  border-bottom: 1px solid var(--border);
-  transition: background-color 0.15s ease;
-}
-
-.writing-item:last-child {
-  border-bottom: none;
-}
-
-.writing-item:hover {
-  background: var(--accent-subtle);
-}
-
-.writing-item-main {
-  min-width: 0;
-}
-
-.writing-title {
-  font-family: var(--font-serif);
-  font-size: 1.15rem;
-  font-weight: 500;
-  color: var(--primary);
-  margin: 0 0 0.2rem;
-  transition: color 0.15s ease;
-}
-
-.writing-item:hover .writing-title {
-  color: var(--accent);
-}
-
-.writing-desc {
-  font-size: 0.9rem;
-  color: var(--secondary);
-  margin: 0;
-  line-height: 1.5;
-}
-
-.writing-date {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+.swiss-work-domain {
+  font-size: 0.8125rem;
   color: var(--secondary);
   white-space: nowrap;
   flex-shrink: 0;
 }
 
+.swiss-work-desc {
+  font-size: 0.9375rem;
+  line-height: 1.58;
+  color: var(--secondary);
+  margin: 0;
+}
+
+.swiss-more {
+  margin: 1.35rem 0 0;
+}
+
+/* Writing List (Conditional) */
+.swiss-writing-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.swiss-writing-item {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.swiss-writing-item:last-child {
+  border-bottom: none;
+}
+
+.swiss-writing-item a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.8rem 0;
+  text-decoration: none;
+}
+
+.swiss-writing-item:first-child a {
+  padding-top: 0;
+}
+
+.swiss-writing-title {
+  font-size: 0.96875rem;
+  font-weight: 500;
+  color: var(--primary);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.15s ease;
+}
+
+.swiss-writing-item a:hover .swiss-writing-title {
+  text-decoration-color: var(--primary);
+}
+
+.swiss-writing-date {
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--secondary);
+  white-space: nowrap;
+}
+
 /* ==========================================================================
-   Pages, Posts, Projects & About Refinements
+   Single Pages (Projects, About, Posts)
    ========================================================================== */
 
-.post-header-row {
-  display: flex;
-  align-items: center;
-  gap: 1.35rem;
+.swiss-single .post-header {
+  margin: 0;
 }
 
-.post-header-text {
-  min-width: 0;
+.swiss-page-header {
+  padding-bottom: 2rem;
 }
 
-.page-portrait {
-  width: 92px;
-  height: 92px;
-  border-radius: 10px;
+.swiss-single .post-title {
+  margin-bottom: 0.45rem;
+}
+
+.swiss-single .post-description {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--secondary);
+  line-height: 1.55;
+}
+
+.swiss-rail-meta {
+  font-size: 0.8125rem;
+  color: var(--secondary);
+  padding-top: 0.35rem;
+}
+
+/* Sharp-cornered editorial portrait on /about/ */
+.about-page .swiss-page-header .swiss-rail {
+  position: relative;
+}
+
+.swiss-portrait {
+  position: absolute;
+  top: 0.25rem;
+  left: 0;
+  display: block;
+  width: 112px;
+  height: 112px;
+  border-radius: 0;
   object-fit: cover;
   object-position: center top;
   border: 1px solid var(--border);
-  flex-shrink: 0;
-  background: var(--entry);
+  margin: 0;
 }
 
-.post-title,
-.page-header h1 {
-  font-family: var(--font-serif);
-  font-size: clamp(2.1rem, 4.4vw, 2.75rem);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.12;
-}
-
-.post-description {
-  color: var(--secondary);
-  font-size: 0.98rem;
-  line-height: 1.55;
-  margin-top: 0.45rem;
-}
-
-.about-page .post-description {
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  color: var(--accent);
-}
-
-/* Content Typography & Links */
-.post-content {
+/* Content Baseline & Links */
+.post-content.swiss-content {
+  margin: 0;
   color: var(--content);
-  font-size: 1.015rem;
-  line-height: 1.72;
+  font-size: 0.96875rem;
+  line-height: 1.68;
 }
 
 .post-content a {
-  color: var(--accent);
+  color: var(--primary);
   text-decoration: underline;
+  text-decoration-color: var(--link-underline);
+  text-underline-offset: 4px;
   text-decoration-thickness: 1px;
-  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
-  text-underline-offset: 3px;
   box-shadow: none;
   transition: text-decoration-color 0.15s ease;
 }
 
 .post-content a:hover {
-  text-decoration-color: var(--accent);
+  text-decoration-color: var(--primary);
 }
 
 .post-content a.anchor {
   text-decoration: none;
   color: var(--secondary);
+  opacity: 0.5;
 }
 
-.post-content h2 {
-  font-size: 1.45rem;
-  font-weight: 600;
-  margin: 2.25rem 0 0.9rem;
-  padding-bottom: 0.45rem;
-  border-bottom: 1px solid var(--border);
+/* Projects Page: Swiss 2-Column Domain Catalog (Pure CSS Grid) */
+.projects-page .swiss-content {
+  display: grid;
+  grid-template-columns: var(--rail-width) minmax(0, 1fr);
+  column-gap: var(--grid-gap);
+  align-items: start;
 }
 
-.post-content h3 {
-  font-size: 1.125rem;
-  font-weight: 600;
-  margin: 1.6rem 0 0.55rem;
+.projects-page .swiss-content > h2 {
+  grid-column: 1;
+  scroll-margin-top: 2rem;
+  margin: 0;
+  padding: 2rem 0 2rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.55;
+  color: var(--secondary);
+}
+
+.projects-page .swiss-content > ul {
+  grid-column: 2;
+  list-style: none;
+  margin: 0;
+  padding: 2rem 0 1.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.projects-page .swiss-content > ul > li {
+  margin: 0;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 0.96875rem;
+  font-weight: 400;
+  color: var(--primary);
+  line-height: 1.5;
+}
+
+.projects-page .swiss-content > ul > li:first-child {
+  padding-top: 0;
+}
+
+.projects-page .swiss-content > ul > li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+/* About Page: Swiss 2-Column Bio + Timeline (Pure CSS Grid) */
+.about-page .swiss-page-header {
+  padding-bottom: 1.5rem;
+}
+
+.about-page .swiss-content {
+  display: grid;
+  grid-template-columns: var(--rail-width) minmax(0, 1fr);
+  column-gap: var(--grid-gap);
+  align-items: start;
+}
+
+.about-page .swiss-content > p {
+  grid-column: 2;
+  margin: 0 0 1.15rem;
+  max-width: 58ch;
+}
+
+.about-page .swiss-content > p:has(+ h2) {
+  margin-bottom: 2.25rem;
+}
+
+.about-page .swiss-content > h2 {
+  grid-column: 1;
+  scroll-margin-top: 2rem;
+  margin: 0;
+  padding: 2rem 0 0;
+  border-top: 1px solid var(--border);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.55;
+  color: var(--secondary);
+}
+
+.about-page .swiss-content > h2 + ul,
+.about-page .swiss-content > h2 + p {
+  grid-column: 2;
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 2rem 0 1.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.about-page .swiss-content > ul {
+  list-style: none;
+}
+
+.about-page .swiss-content > ul > li {
+  margin: 0;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--content);
+}
+
+.about-page .swiss-content > ul > li:first-child {
+  padding-top: 0;
+}
+
+.about-page .swiss-content > ul > li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.about-page .swiss-content > ul > li strong {
+  font-weight: 500;
+  color: var(--primary);
+}
+
+.about-page .swiss-content > ul > li em {
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.84rem;
+  color: var(--secondary);
+  white-space: nowrap;
+}
+
+/* Regular Posts & Articles (Aligned to Same Right Column) */
+.swiss-single:not(.projects-page):not(.about-page) .swiss-content {
+  display: grid;
+  grid-template-columns: var(--rail-width) minmax(0, 1fr);
+  column-gap: var(--grid-gap);
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.swiss-single:not(.projects-page):not(.about-page) .swiss-content > * {
+  grid-column: 2;
+}
+
+.swiss-single:not(.projects-page):not(.about-page) .swiss-content h2 {
+  font-size: 1.2rem;
+  font-weight: 500;
+  margin: 2rem 0 0.75rem;
+}
+
+.swiss-single:not(.projects-page):not(.about-page) .swiss-content h3 {
+  font-size: 1.05rem;
+  font-weight: 500;
+  margin: 1.5rem 0 0.5rem;
 }
 
 .post-content blockquote {
   margin: 1.25rem 0;
-  padding: 0.85rem 1.15rem;
-  border-inline-start: 3px solid var(--accent);
-  background: var(--accent-subtle);
-  border-radius: 0 6px 6px 0;
-  color: var(--content);
-}
-
-.post-content blockquote p:last-child {
-  margin-bottom: 0;
+  padding: 0 0 0 1.1rem;
+  border-inline-start: 2px solid var(--tertiary);
+  color: var(--secondary);
 }
 
 .post-content hr {
@@ -574,186 +626,136 @@ button#theme-toggle:hover {
   border: 0;
 }
 
-.toc {
-  background: var(--entry);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 0.65rem 0.9rem;
-  margin-bottom: 1.75rem;
+/* Blog List Page (/posts/) */
+.page-header {
+  padding-top: 3rem;
+  margin-bottom: 2rem;
 }
 
-.toc .details {
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--secondary);
-}
-
-.toc a {
-  color: var(--content);
-  font-size: 0.92rem;
-}
-
-.toc a:hover {
-  color: var(--accent);
-  box-shadow: none;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-/* Projects Page (Titles-Only Domain Catalog) */
-.projects-page .post-content h2 {
-  scroll-margin-top: 2rem;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+.page-header h1 {
+  font-size: 1.5rem;
   font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--accent);
-  border-bottom: none;
-  padding-bottom: 0;
-  margin: 2.25rem 0 0.75rem;
 }
 
-.projects-page .post-content h2:first-child {
-  margin-top: 0.75rem;
-}
-
-.projects-page .post-content ul {
-  list-style: none;
-  padding-inline-start: 0;
-  margin: 0 0 1.5rem;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--entry);
-  overflow: hidden;
-}
-
-.projects-page .post-content li {
-  margin: 0;
-  padding: 0.9rem 1.2rem;
-  font-size: 0.98rem;
-  font-weight: 500;
-  color: var(--primary);
-  border-bottom: 1px solid var(--border);
-}
-
-.projects-page .post-content li:last-child {
-  border-bottom: none;
-}
-
-/* About Page Refinements */
-.about-page .post-content h2 {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--accent);
-  margin: 2.25rem 0 0.95rem;
-}
-
-.about-page .post-content ul {
-  list-style: none;
-  padding-inline-start: 0;
-  margin: 0 0 1.25rem;
-}
-
-.about-page .post-content li {
-  margin: 0;
-  padding: 0.65rem 0;
-  border-bottom: 1px solid var(--border);
-  font-size: 0.96rem;
-  line-height: 1.55;
-}
-
-.about-page .post-content li:last-child {
-  border-bottom: none;
-}
-
-.about-page .post-content li em {
-  font-family: var(--font-mono);
-  font-style: normal;
-  font-size: 0.82rem;
-  color: var(--secondary);
-}
-
-/* Blog List Cards */
 .post-entry {
-  background: var(--entry);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  transition: border-color 0.2s ease, transform 0.2s ease;
-}
-
-.post-entry:hover {
-  border-color: var(--accent);
-}
-
-/* Footer */
-.footer {
+  background: transparent;
+  border: none;
   border-top: 1px solid var(--border);
-  margin-top: 2rem;
-  color: var(--secondary);
-  font-size: 0.82rem;
+  border-radius: 0;
+  padding: 1.35rem 0;
+  margin-bottom: 0;
+}
+
+.post-entry:active {
+  transform: none;
 }
 
 /* ==========================================================================
-   Responsive Breakpoints
+   Footer (Aligned to Swiss Grid, Zero Theme Attribution Chrome)
    ========================================================================== */
 
-@media (max-width: 768px) {
-  .hero-section {
-    padding: 2.25rem 0 1.75rem;
-  }
-
-  .philosophy-grid {
-    grid-template-columns: 1fr;
-    gap: 1.4rem;
-  }
-
-  .impact-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .writing-item {
-    flex-direction: column;
-    gap: 0.35rem;
-  }
+.footer.swiss-footer {
+  max-width: calc(var(--main-width) + var(--gap) * 2);
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 var(--gap) 2.5rem;
+  text-align: left;
+  font-size: 0.8125rem;
+  color: var(--secondary);
 }
 
-@media (max-width: 480px) {
-  .logo,
-  #menu {
-    margin-left: 1rem;
-    margin-right: 1rem;
+.swiss-footer span {
+  margin: 0;
+}
+
+.swiss-footer-inner {
+  display: grid;
+  grid-template-columns: var(--rail-width) minmax(0, 1fr);
+  column-gap: var(--grid-gap);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+/* ==========================================================================
+   Responsive Collapse (Mobile & Narrow Tablets)
+   ========================================================================== */
+
+@media (max-width: 720px) {
+  :root {
+    --gap: 1.25rem;
   }
 
-  .main {
-    padding: 1rem;
+  .swiss-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 1.5rem var(--gap) 1rem;
   }
 
-  #menu li + li {
-    margin-inline-start: 1rem;
+  .swiss-nav-menu {
+    gap: 1.25rem;
   }
 
-  .post-header-row {
-    gap: 1rem;
+  .swiss-row,
+  .projects-page .swiss-content,
+  .about-page .swiss-content,
+  .swiss-single:not(.projects-page):not(.about-page) .swiss-content,
+  .swiss-footer-inner {
+    grid-template-columns: 1fr;
+    column-gap: 0;
   }
 
-  .page-portrait {
-    width: 72px;
-    height: 72px;
+  .swiss-row {
+    gap: 0.85rem;
+    padding: 1.75rem 0;
   }
 
-  .hero-actions {
-    gap: 0.55rem;
+  .swiss-hero,
+  .swiss-page-header {
+    padding-top: 2rem;
   }
 
-  .hero-action-link {
-    padding: 0.48rem 0.8rem;
-    font-size: 0.86rem;
+  .swiss-hero .swiss-rail-label {
+    padding-top: 0;
+  }
+
+  .swiss-portrait {
+    position: static;
+    width: 84px;
+    height: 84px;
+    margin-bottom: 0.25rem;
+  }
+
+  .swiss-work-head {
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .projects-page .swiss-content > h2,
+  .projects-page .swiss-content > ul,
+  .about-page .swiss-content > p,
+  .about-page .swiss-content > h2,
+  .about-page .swiss-content > h2 + ul,
+  .about-page .swiss-content > h2 + p,
+  .swiss-single:not(.projects-page):not(.about-page) .swiss-content > * {
+    grid-column: 1;
+  }
+
+  .projects-page .swiss-content > h2,
+  .about-page .swiss-content > h2 {
+    padding: 1.75rem 0 0.75rem;
+  }
+
+  .projects-page .swiss-content > ul,
+  .about-page .swiss-content > h2 + ul,
+  .about-page .swiss-content > h2 + p {
+    border-top: none;
+    padding: 0 0 1.5rem;
+  }
+
+  .swiss-footer-inner {
+    display: flex;
+    justify-content: space-between;
   }
 }
 
@@ -769,17 +771,7 @@ button#theme-toggle:hover {
 
   html,
   body,
-  .list,
-  :root,
-  :root[data-theme="dark"],
-  .dark {
-    --theme: #FFFFFF;
-    --entry: #FFFFFF;
-    --primary: #111111;
-    --secondary: #444444;
-    --content: #111111;
-    --accent: #1E3A5F;
-    --border: #D4D4D8;
+  .list {
     background: #FFFFFF !important;
     color: #111111 !important;
     font-size: 10pt !important;
@@ -788,19 +780,12 @@ button#theme-toggle:hover {
 
   .header,
   .footer,
-  .top-link,
-  #theme-toggle,
-  .toc,
-  .breadcrumbs,
-  .post-footer,
   .anchor {
     display: none !important;
   }
 
   .main {
     max-width: 100% !important;
-    margin: 0 !important;
     padding: 0 !important;
-    min-height: 0 !important;
   }
 }
